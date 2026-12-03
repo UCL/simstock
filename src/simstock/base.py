@@ -1648,7 +1648,7 @@ class IDFmanager:
 
             # Combine these separate shading DataFrames and drop duplicate rows
             shading_df = pd.concat(shading_dfs)
-            shading_df = shading_df.drop_duplicates()
+            shading_df = shading_df.drop_duplicates(subset="osgb", keep="first")
 
             # Append the shading to the main DataFrame
             if self.buffer_radius != 0:
